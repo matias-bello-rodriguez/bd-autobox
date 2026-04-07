@@ -1,0 +1,62 @@
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+-- MySQL dump 10.13  Distrib 8.0.44, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: auto_box
+-- ------------------------------------------------------
+-- Server version	8.0.44
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `transaccion_billetera`
+--
+
+DROP TABLE IF EXISTS `transaccion_billetera`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `transaccion_billetera` (
+  `id` varchar(36) NOT NULL,
+  `usuarioId` varchar(36) NOT NULL,
+  `monto` int NOT NULL,
+  `tipo` enum('CARGA','PAGO_SERVICIO','COMISION','RETIRO','REEMBOLSO') NOT NULL,
+  `referenciaId` varchar(36) DEFAULT NULL,
+  `descripcion` varchar(255) DEFAULT NULL,
+  `saldoDespues` int NOT NULL,
+  `fechaCreacion` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `usuarioId` (`usuarioId`),
+  CONSTRAINT `transaccion_billetera_ibfk_1` FOREIGN KEY (`usuarioId`) REFERENCES `usuario` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `transaccion_billetera`
+--
+
+LOCK TABLES `transaccion_billetera` WRITE;
+/*!40000 ALTER TABLE `transaccion_billetera` DISABLE KEYS */;
+INSERT INTO `transaccion_billetera` VALUES ('12ed0517-19ff-4bf9-832d-05b22fbd6686','25166109-4740-474a-8d27-28602b7bd881',-20000,'PAGO_SERVICIO','a504eea1-93eb-4df0-89e4-675f6bfd0376','Publicación Estándar',7525000,'2026-01-12 13:29:40'),('1db81bfa-ea1b-4696-aa7d-46afd8c99406','25166109-4740-474a-8d27-28602b7bd881',-60000,'PAGO_SERVICIO','791b5d68-4bf7-40af-8ade-042c268b48a7','Inspección + Publicación Premium',7645000,'2026-01-12 12:49:50'),('225e587c-d2f6-4e71-8d58-cad597c49573','25166109-4740-474a-8d27-28602b7bd881',30000,'CARGA','c8b50e25-e3d9-4231-8aa4-f6ea70eeca40','Carga de saldo vía Webpay',7703554,'2026-01-15 14:48:57'),('29ad6fca-a6ad-4218-aa47-7c3472434fdf','25166109-4740-474a-8d27-28602b7bd881',5000,'CARGA','17b07d9a-5645-4efa-a0af-8b13391ee59c','Carga de saldo vía Webpay',7530000,'2026-01-15 14:10:14'),('2be7d6ac-2c37-4918-8be8-75640805e9e3','25166109-4740-474a-8d27-28602b7bd881',-20000,'PAGO_SERVICIO','eb54f230-e9a3-4443-aaa6-7d7bb4da72d8','Publicación Estándar',7625000,'2026-01-12 12:52:57'),('473c3e53-288e-48aa-9906-a5cbddacbaf8','25166109-4740-474a-8d27-28602b7bd881',3000,'CARGA','0c9f3f2e-4670-4097-8790-62e16e43310e','Carga de saldo vía Webpay',7706554,'2026-01-15 17:09:01'),('607badc3-b35f-442e-8052-570af06f1b13','25166109-4740-474a-8d27-28602b7bd881',-20000,'PAGO_SERVICIO','3abd5ba3-7872-4f29-99ba-2ecc92154800','Publicación Estándar',7545000,'2026-01-12 13:27:12'),('7c7bed42-fe27-48e3-9180-8faae7d2231c','25166109-4740-474a-8d27-28602b7bd881',4555,'CARGA','6e811af9-4f66-4f5e-9876-43adbad0876d','Carga de saldo vía Webpay',7664555,'2026-01-15 14:34:17'),('80f531e0-f06b-4ecd-bafd-eb44326a1396','25166109-4740-474a-8d27-28602b7bd881',-60000,'PAGO_SERVICIO','3f2fa084-8037-486c-819e-b453d2738f39','Inspección + Publicación Premium',7565000,'2026-01-12 13:19:47'),('9a6d883b-438d-45d3-b336-40c89efdc35d','25166109-4740-474a-8d27-28602b7bd881',8999,'CARGA','05a29e13-72b0-40c3-8fba-077f9389cb1d','Carga de saldo vía Webpay',7673554,'2026-01-15 14:40:57'),('a8335939-ac96-4461-80e2-537aa6945dd4','25166109-4740-474a-8d27-28602b7bd881',50000,'CARGA','bb1e8a60-1c14-4808-82bd-98d9498d6b02','Carga de saldo vía Webpay',7580000,'2026-01-15 14:18:57'),('b827602f-e14b-4e56-90d6-ea3409006122','25166109-4740-474a-8d27-28602b7bd881',80000,'CARGA','f76cb028-26c0-40c4-89cb-7e7f5662bb17','Carga de saldo vía Webpay',7660000,'2026-01-15 14:25:57');
+/*!40000 ALTER TABLE `transaccion_billetera` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-01-31 11:42:42
+SET FOREIGN_KEY_CHECKS = 1;
