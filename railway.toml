@@ -1,0 +1,11 @@
+# Deploy: en Railway crea un servicio desde este repo y pon
+# Root Directory = Dump20260131 (o la ruta donde está este archivo).
+# Variables: MYSQL_ROOT_PASSWORD (obligatoria la primera vez).
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
